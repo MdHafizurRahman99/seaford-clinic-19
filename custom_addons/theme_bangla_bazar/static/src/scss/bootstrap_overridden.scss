@@ -1,0 +1,24 @@
+// Bootstrap overrides for the Bangla Bazar website.
+//
+// This file is inserted into web.assets_frontend only (see __manifest__.py),
+// right before website's own bootstrap overrides. It must not move to
+// web._assets_primary_variables / web._assets_secondary_variables: those
+// bundles are also compiled into the backend and PDF reports of every company.
+
+$bb-red: #C84A2F;
+$bb-green: #173D35;
+$bb-ink: #28241E;
+$bb-paper: #FFFDF8;
+
+$primary: $bb-red !default;
+$secondary: $bb-green !default;
+$body-color: $bb-ink !default;
+$body-bg: $bb-paper !default;
+$border-radius: 0.25rem !default;
+$border-radius-lg: 0.375rem !default;
+$btn-font-weight: 700 !default;
+$box-shadow-sm: 0 0.35rem 1rem rgba(40, 36, 30, 0.08) !default;
+$box-shadow: 0 1rem 2.5rem rgba(40, 36, 30, 0.12) !default;
+$card-border-color: rgba(23, 61, 53, 0.14) !default;
+$card-border-radius: 0.375rem !default;
+$input-border-radius: 0.25rem !default;

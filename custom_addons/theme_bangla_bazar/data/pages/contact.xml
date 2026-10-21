@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_contact" name="Contact Bangla Bazar">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Contact Bangla Bazar</t>
+            <t t-set="website_meta_description" t-value="'Contact Bangla Bazar about a product, a delivery or an existing order. Visit, email or send us a message.'"/>
+            <!-- Same mechanism as website.contactus: messages go to the company email -->
+            <t t-set="contactus_form_values" t-value="{
+                'email_to': res_company.email,
+                'name': request.params.get('name', ''),
+                'phone': request.params.get('phone', ''),
+                'email_from': request.params.get('email_from', ''),
+                'subject': request.params.get('subject', ''),
+            }"/>
+            <span class="hidden" data-for="contactus_form" t-att-data-values="contactus_form_values"/>
+            <div id="wrap" class="oe_structure">
+                <section class="bb-hero py-5" data-snippet="s_text_block">
+                    <div class="container py-lg-5">
+                        <span class="bb-kicker">Contact</span>
+                        <h1 class="bb-section-title mt-3">Questions about a product or order? Talk to the bazar.</h1>
+                    </div>
+                </section>
+                <section class="bb-section bb-section--paper" data-snippet="s_text_block">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="bb-contact-card">
+                                    <i class="fa fa-map-marker fa-2x mb-3" style="color:#C84A2F;"/>
+                                    <h3>Visit</h3>
+                                    <div t-field="res_company.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="bb-contact-card">
+                                    <i class="fa fa-envelope fa-2x mb-3" style="color:#C84A2F;"/>
+                                    <h3>Email</h3>
+                                    <p class="mb-0"><a t-att-href="'mailto:%s' % (res_company.email or 'hello@banglabazarbd.shop')"><t t-esc="res_company.email or 'hello@banglabazarbd.shop'"/></a></p>
+                                    <p class="mb-0 mt-2" t-if="res_company.phone"><a t-att-href="'tel:%s' % res_company.phone"><t t-esc="res_company.phone"/></a></p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="bb-contact-card">
+                                    <i class="fa fa-shopping-bag fa-2x mb-3" style="color:#C84A2F;"/>
+                                    <h3>Order help</h3>
+                                    <p class="mb-0">Include your order reference so our team can help quickly.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bb-section bb-section--cream" data-snippet="s_text_block">
+                    <div class="container">
+                        <div class="row g-4 g-lg-5">
+                            <div class="col-lg-4">
+                                <span class="bb-kicker">Send a message</span>
+                                <h2 class="mt-3">আমরা সাহায্য করতে প্রস্তুত</h2>
+                                <p class="bb-section-lede">Ask about a product, delivery or an order and the Bangla Bazar team will get back to you.</p>
+                            </div>
+                            <div class="col-lg-8">
+                                <section class="s_website_form bb-story-panel" data-vcss="001" data-snippet="s_website_form">
+                                    <form id="contactus_form" action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/contactus-thank-you" data-pre-fill="true">
+                                        <div class="s_website_form_rows row s_col_no_bgcolor">
+                                            <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" data-name="Field">
+                                                <label class="s_website_form_label" for="bb_contact1">
+                                                    <span class="s_website_form_label_content">Name</span>
+                                                    <span class="s_website_form_mark"> *</span>
+                                                </label>
+                                                <input id="bb_contact1" type="text" class="form-control s_website_form_input" name="name" required="" data-fill-with="name"/>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                                <label class="s_website_form_label" for="bb_contact2">
+                                                    <span class="s_website_form_label_content">Phone Number</span>
+                                                </label>
+                                                <input id="bb_contact2" type="tel" class="form-control s_website_form_input" name="phone" data-fill-with="phone"/>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 s_website_form_field s_website_form_required s_website_form_model_required" data-type="email" data-name="Field">
+                                                <label class="s_website_form_label" for="bb_contact3">
+                                                    <span class="s_website_form_label_content">Email</span>
+                                                    <span class="s_website_form_mark"> *</span>
+                                                </label>
+                                                <input id="bb_contact3" type="email" class="form-control s_website_form_input" name="email_from" required="" data-fill-with="email"/>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                                <label class="s_website_form_label" for="bb_contact4">
+                                                    <span class="s_website_form_label_content">Order Reference</span>
+                                                </label>
+                                                <input id="bb_contact4" type="text" class="form-control s_website_form_input" name="order_reference"/>
+                                            </div>
+                                            <div class="mb-3 col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="char" data-name="Field">
+                                                <label class="s_website_form_label" for="bb_contact5">
+                                                    <span class="s_website_form_label_content">Subject</span>
+                                                    <span class="s_website_form_mark"> *</span>
+                                                </label>
+                                                <input id="bb_contact5" type="text" class="form-control s_website_form_input" name="subject" required=""/>
+                                            </div>
+                                            <div class="mb-3 col-12 s_website_form_field s_website_form_custom s_website_form_required" data-type="text" data-name="Field">
+                                                <label class="s_website_form_label" for="bb_contact6">
+                                                    <span class="s_website_form_label_content">Message</span>
+                                                    <span class="s_website_form_mark"> *</span>
+                                                </label>
+                                                <textarea id="bb_contact6" class="form-control s_website_form_input" name="description" required="" rows="6"></textarea>
+                                            </div>
+                                            <div class="mb-3 col-12 s_website_form_field s_website_form_dnone">
+                                                <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                    <label class="col-form-label col-sm-auto s_website_form_label" for="bb_contact7">
+                                                        <span class="s_website_form_label_content">Email To</span>
+                                                    </label>
+                                                    <div class="col-sm">
+                                                        <input id="bb_contact7" type="hidden" class="form-control s_website_form_input" name="email_to"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-0 py-2 col-12 s_website_form_submit s_website_form_no_submit_label text-end" data-name="Submit Button">
+                                                <a href="#" role="button" class="btn btn-primary s_website_form_send">Send message</a>
+                                                <span id="s_website_form_result"></span>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_contact_thanks" name="Thanks (Contact Bangla Bazar)">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Message sent</t>
+            <div id="wrap" class="oe_structure">
+                <section class="bb-hero py-5" data-snippet="s_text_block">
+                    <div class="container py-lg-5 text-center">
+                        <span class="bb-kicker">ধন্যবাদ</span>
+                        <h1 class="bb-section-title mt-3 mx-auto">Thank you, your message has been sent.</h1>
+                        <p class="bb-section-lede mx-auto">The Bangla Bazar team will get back to you shortly.</p>
+                        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                            <a class="btn btn-primary" href="/shop">Continue shopping</a>
+                            <a class="btn btn-outline-secondary" href="/">Back to home</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="website_page_contact" model="theme.website.page">
+        <field name="url">/contactus</field>
+        <field name="view_id" ref="page_contact"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="website_page_contact_thanks" model="theme.website.page">
+        <field name="url">/contactus-thank-you</field>
+        <field name="view_id" ref="page_contact_thanks"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="False"/>
+    </record>
+</odoo>

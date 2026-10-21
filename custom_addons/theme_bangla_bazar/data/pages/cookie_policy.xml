@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_cookie_policy" name="Cookie Policy">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Cookie Policy</t>
+            <t t-set="website_meta_description" t-value="'How the Bangla Bazar website uses essential and optional cookies, and how to manage your choices.'"/>
+            <div id="wrap" class="oe_structure">
+                <section class="bb-section bb-section--paper" data-snippet="s_text_block">
+                    <div class="container" style="max-width:900px;">
+                        <span class="bb-kicker">Cookies</span>
+                        <h1 class="bb-section-title mt-3">Cookie Policy</h1>
+                        <p class="lead">Cookies help the Bangla Bazar website keep your cart, remember essential preferences and operate securely.</p>
+                        <h3 class="mt-5">Essential cookies</h3><p>Required for login, checkout, security and shopping-cart functions.</p>
+                        <h3 class="mt-4">Optional cookies</h3><p>Analytics or marketing cookies are used only when enabled and permitted by your consent choices.</p>
+                        <h3 class="mt-4">Your choices</h3><p>You can manage cookies through the website consent banner and your browser settings.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="website_page_cookie_policy" model="theme.website.page">
+        <field name="url">/cookie-policy</field>
+        <field name="view_id" ref="page_cookie_policy"/>
+        <field name="is_published" eval="True"/>
+    </record>
+</odoo>

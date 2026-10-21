@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_about" name="About Bangla Bazar">
+        <t t-call="website.layout">
+            <t t-set="additional_title">About Bangla Bazar</t>
+            <t t-set="website_meta_description" t-value="'The story behind Bangla Bazar: familiar Bangladeshi products, clear prices and a local team behind every order.'"/>
+            <div id="wrap" class="oe_structure">
+                <section class="bb-hero py-5" data-snippet="s_text_block">
+                    <div class="container py-lg-5">
+                        <span class="bb-kicker">Our story</span>
+                        <h1 class="bb-section-title mt-3">A neighbourhood bazar, built for the way families shop now.</h1>
+                    </div>
+                </section>
+                <section class="bb-section bb-section--paper" data-snippet="s_text_block">
+                    <div class="container">
+                        <div class="row g-4 g-lg-5 align-items-start">
+                            <div class="col-lg-7">
+                                <div class="bb-story-panel">
+                                    <h2>Familiar products. Honest service.</h2>
+                                    <p class="lead">Bangla Bazar brings together everyday groceries, household essentials, gifts and handmade pieces inspired by markets across Bangladesh.</p>
+                                    <p>We believe shopping should feel simple and human: useful products, clear prices, real stock and a team you can contact when you need help.</p>
+                                    <p class="mb-0">Our online shop extends the same catalogue and inventory used in store, so customers can explore more easily without losing the character of a local bazar.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="bb-bangla-banner">
+                                    <h2>আপন ঘরের বাজার</h2>
+                                    <p class="mb-0">Food, craft and everyday favourites gathered with care.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bb-section bb-section--cream" data-snippet="s_text_block">
+                    <div class="container">
+                        <div class="row g-4 text-center">
+                            <div class="col-md-4"><div class="bb-contact-card"><i class="fa fa-check-circle fa-2x mb-3" style="color:#C84A2F;"/><h3>Practical selection</h3><p>Things families use, enjoy and return for.</p></div></div>
+                            <div class="col-md-4"><div class="bb-contact-card"><i class="fa fa-leaf fa-2x mb-3" style="color:#C84A2F;"/><h3>Cultural connection</h3><p>Products with a sense of place and memory.</p></div></div>
+                            <div class="col-md-4"><div class="bb-contact-card"><i class="fa fa-handshake-o fa-2x mb-3" style="color:#C84A2F;"/><h3>Human support</h3><p>A local team behind every online order.</p></div></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="website_page_about" model="theme.website.page">
+        <field name="url">/about-us</field>
+        <field name="view_id" ref="page_about"/>
+        <field name="is_published" eval="True"/>
+    </record>
+</odoo>

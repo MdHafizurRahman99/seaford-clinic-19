@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- theme.website.menu records are only copied to websites using this theme -->
+    <record id="menu_home" model="theme.website.menu">
+        <field name="name">Home</field>
+        <field name="url">/</field>
+        <field name="page_id" ref="theme_bangla_bazar.website_page_home"/>
+        <field name="sequence" type="int">10</field>
+    </record>
+    <record id="menu_shop" model="theme.website.menu">
+        <field name="name">Shop</field>
+        <field name="url">/shop</field>
+        <field name="sequence" type="int">20</field>
+    </record>
+    <record id="menu_about" model="theme.website.menu">
+        <field name="name">About Us</field>
+        <field name="url">/about-us</field>
+        <field name="page_id" ref="theme_bangla_bazar.website_page_about"/>
+        <field name="sequence" type="int">30</field>
+    </record>
+    <record id="menu_contact" model="theme.website.menu">
+        <field name="name">Contact</field>
+        <field name="url">/contactus</field>
+        <field name="page_id" ref="theme_bangla_bazar.website_page_contact"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+</odoo>

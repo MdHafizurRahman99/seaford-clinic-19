@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_privacy" name="Privacy Policy">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Privacy Policy</t>
+            <t t-set="website_meta_description" t-value="'How Bangla Bazar collects, uses and protects customer information for orders, payments and support.'"/>
+            <div id="wrap" class="oe_structure">
+                <section class="bb-section bb-section--paper" data-snippet="s_text_block">
+                    <div class="container" style="max-width:900px;">
+                        <span class="bb-kicker">Privacy</span>
+                        <h1 class="bb-section-title mt-3">Privacy Policy</h1>
+                        <p class="lead">Bangla Bazar uses customer information to process orders, provide support and improve the shopping experience.</p>
+                        <h3 class="mt-5">Information we collect</h3><p>Contact, delivery, order and payment-reference information submitted during checkout or communication with our team.</p>
+                        <h3 class="mt-4">How we use it</h3><p>To fulfil orders, communicate about purchases, prevent fraud, meet legal obligations and maintain accurate business records.</p>
+                        <h3 class="mt-4">Payments</h3><p>Sensitive card details are handled by the configured payment provider and are not stored directly by Bangla Bazar.</p>
+                        <h3 class="mt-4">Contact</h3><p>Questions can be sent to <a t-att-href="'mailto:%s' % (res_company.email or 'hello@banglabazarbd.shop')"><t t-esc="res_company.email or 'hello@banglabazarbd.shop'"/></a>.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="website_page_privacy" model="theme.website.page">
+        <field name="url">/privacy</field>
+        <field name="view_id" ref="page_privacy"/>
+        <field name="is_published" eval="True"/>
+    </record>
+</odoo>
