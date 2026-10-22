@@ -14,11 +14,16 @@ registry.category("web_tour.tours").add("bangla_bazar_guest_checkout", {
     url: "/",
     steps: () => [
         {
-            content: "Bangla Bazar theme header and footer are rendered",
-            trigger: ".bb-market-notice:visible",
+            content: "Bangla Bazar header and footer are rendered",
+            trigger: "header#top .bb-call-order:visible",
         },
         {
-            trigger: "#footer.bb-footer",
+            trigger: "#footer:contains(your trusted online grocery store)",
+        },
+        {
+            content: "Accept cookies, like a first-time visitor",
+            trigger: "a#cookies-consent-all",
+            run: "click",
         },
         {
             content: "Open the shop from the main menu",

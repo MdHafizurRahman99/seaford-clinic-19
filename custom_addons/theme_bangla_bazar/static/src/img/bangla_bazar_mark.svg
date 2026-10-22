@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
-  <title id="title">Bangla Bazar woven basket mark</title>
-  <desc id="desc">A warm gold sun above a red woven market basket and green leaves.</desc>
-  <rect width="120" height="120" rx="22" fill="#173D35"/>
-  <circle cx="60" cy="31" r="17" fill="#F0B33A"/>
-  <path d="M24 54h72l-8 43H32z" fill="#C84A2F"/>
-  <path d="M31 64h58M29 76h62M34 88h52M43 55l4 41M60 55v42M77 55l-4 41" fill="none" stroke="#F8EEDB" stroke-width="4" stroke-linecap="round" opacity=".88"/>
-  <path d="M47 50c-8-13-18-15-25-12 4 11 13 17 25 12ZM73 50c8-13 18-15 25-12-4 11-13 17-25 12Z" fill="#6C9B66"/>
-</svg>

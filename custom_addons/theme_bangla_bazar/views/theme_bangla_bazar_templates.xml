@@ -1,100 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="market_notice_bar" inherit_id="website.layout" name="Bangla Bazar market notice" active="False">
-        <xpath expr="//header[@id='top']" position="before">
-            <div class="bb-market-notice py-2">
-                <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <span class="bb-market-notice__bangla">বাংলার স্বাদ, আপনার দুয়ারে</span>
-                    <span class="d-none d-md-inline">Groceries, homeware and familiar favourites from Bangladesh</span>
-                    <a href="/contactus">
-                        <i class="fa fa-envelope-o me-1"/>
-                        <t t-esc="res_company.email or 'hello@banglabazarbd.shop'"/>
-                    </a>
-                </div>
-            </div>
-        </xpath>
-    </template>
+    <!-- Header and footer content of the previous Bangla Bazar website. The header
+         (Rounded Box) and footer (Descriptive) layouts themselves are Odoo's and are
+         selected when the theme is applied. -->
 
-    <!-- Odoo's header text element ships a placeholder phone number; show the company's own. -->
-    <template id="header_company_phone" inherit_id="website.header_text_element" name="Bangla Bazar header phone">
+    <!-- Header text element: the green "Call for Order" button -->
+    <template id="header_call_for_order" inherit_id="website.header_text_element" name="Bangla Bazar: Call for Order">
         <xpath expr="//li" position="replace">
-            <li t-if="res_company.phone" t-attf-class="#{_item_class}">
+            <li t-attf-class="#{_item_class}">
                 <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
-                    <a t-att-href="'tel:%s' % res_company.phone" class="nav-link o_nav-link_secondary p-2">
-                        <i class="fa fa-1x fa-fw fa-phone me-1"/>
-                        <span class="o_force_ltr"><small t-esc="res_company.phone"/></span>
-                    </a>
+                    <a t-att-href="'tel:%s' % (res_company.phone or '+8801311504625').replace(' ', '')"
+                       class="nav-link o_nav-link_secondary p-2 btn btn-sm bb-call-order">Call for Order</a>
                 </div>
             </li>
         </xpath>
     </template>
 
-    <template id="market_footer" inherit_id="website.layout" name="Bangla Bazar footer" active="False">
-        <xpath expr="//div[hasclass('o_footer_copyright')]" position="before">
-            <t t-set="no_copyright" t-value="True"/>
+    <!-- The previous website had no "Contact Us" button in the header. Hidden rather
+         than removed: Odoo derives other header variants from this template. -->
+    <template id="header_no_call_to_action" inherit_id="website.header_call_to_action" name="Bangla Bazar: no header button">
+        <xpath expr="//li" position="attributes">
+            <attribute name="t-attf-class">#{_item_class} d-none</attribute>
         </xpath>
+    </template>
+
+    <template id="footer_descriptive_content" inherit_id="website.template_footer_descriptive" name="Bangla Bazar: footer content">
         <xpath expr="//div[@id='footer']" position="replace">
-            <div id="footer" class="bb-footer oe_structure oe_structure_solo" t-if="not no_footer">
-                <section class="py-5" data-snippet="s_text_block">
-                    <div class="container py-lg-4">
-                        <div class="row g-4 g-lg-5">
-                            <div class="col-lg-5">
-                                <div class="d-flex align-items-center gap-3 mb-3">
-                                    <img class="bb-footer__mark" src="/theme_bangla_bazar/static/src/img/bangla_bazar_mark.svg" alt="Bangla Bazar"/>
-                                    <div>
-                                        <h4 class="mb-0">Bangla Bazar</h4>
-                                        <div class="small" style="color:#F0B33A;">বাংলার বাজার</div>
-                                    </div>
-                                </div>
-                                <p class="mb-0" style="max-width:32rem;">
-                                    Everyday Bangladeshi groceries, household favourites and handcrafted finds—carefully selected for families near and far.
-                                </p>
+            <div id="footer" class="oe_structure oe_structure_solo border text-break" t-ignore="true" t-if="not no_footer" style="--box-border-top-width: 0px; --box-border-left-width: 0px; --box-border-right-width: 0px;">
+                <section class="s_text_block pt48 pb32" data-snippet="s_text_block" data-name="Container">
+                    <div class="container s_allow_columns">
+                        <div class="row">
+                            <div class="col-lg-12 pb24">
+                                <h4><b>Bangla Bazar — your trusted online grocery store.</b></h4>
                             </div>
-                            <div class="col-6 col-lg-2">
-                                <h5>Shop</h5>
-                                <ul class="list-unstyled lh-lg mb-0">
-                                    <li><a href="/shop">All products</a></li>
-                                    <li><a href="/shop/cart">My cart</a></li>
-                                    <li><a href="/my/orders">My orders</a></li>
-                                    <li><a href="/about-us">Our story</a></li>
+                            <div class="col-lg-5 pb24">
+                                <p class="mb-0">We deliver fresh vegetables, fruits, and daily essentials straight to your home.</p>
+                                <p>Our mission is to make everyday shopping easy, affordable, and reliable for families across the city.</p>
+                            </div>
+                            <div class="col-lg-3 offset-lg-1 pb24">
+                                <p class="text-muted mb-0"><b>Bangla Bazar Powered by Rizvi Dayan (Rizsync) Ltd.</b></p>
+                                <p class="text-muted mb-0">8E/A, 8E/B Mazar Road</p>
+                                <p class="text-muted mb-0">Mirpur Dhaka-1218</p>
+                            </div>
+                            <div class="col-lg-3 pb24">
+                                <ul class="list-unstyled mb-3">
+                                    <li><i class="fa fa-phone fa-fw me-2"/><span class="o_force_ltr"><a href="tel:+8801311504625">+8801311504625</a></span></li>
+                                    <li><i class="fa fa-envelope fa-fw me-2"/><a href="mailto:hello@banglabazarbd.shop">hello@banglabazarbd.shop</a></li>
                                 </ul>
-                            </div>
-                            <div class="col-6 col-lg-2">
-                                <h5>Help</h5>
-                                <ul class="list-unstyled lh-lg mb-0">
-                                    <li><a href="/delivery-information">Delivery</a></li>
-                                    <li><a href="/returns-refunds">Returns &amp; refunds</a></li>
-                                    <li><a href="/terms">Terms</a></li>
-                                    <li><a href="/privacy">Privacy</a></li>
-                                    <li><a href="/cookie-policy">Cookies</a></li>
-                                    <li><a href="/contactus">Contact</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-lg-3">
-                                <h5>Visit or contact us</h5>
-                                <div class="mb-2 d-flex" t-if="res_company.street or res_company.city">
-                                    <i class="fa fa-map-marker me-2 mt-1" style="color:#F0B33A;"/>
-                                    <div t-field="res_company.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True, "no_tag_br": True}'/>
-                                </div>
-                                <p class="mb-2" t-if="res_company.phone">
-                                    <i class="fa fa-phone me-2" style="color:#F0B33A;"/>
-                                    <a t-att-href="'tel:%s' % res_company.phone"><t t-esc="res_company.phone"/></a>
-                                </p>
-                                <p class="mb-0" t-if="res_company.email">
-                                    <i class="fa fa-envelope me-2" style="color:#F0B33A;"/>
-                                    <a t-att-href="'mailto:%s' % res_company.email"><t t-esc="res_company.email"/></a>
-                                </p>
+                                <p class="mb-2">Payment Channels verified by</p>
+                                <img src="/theme_bangla_bazar/static/src/img/paystation.png" alt="PayStation" class="img-fluid img-thumbnail mb-2 bb-paystation"/>
+                                <img src="/theme_bangla_bazar/static/src/img/payment_methods.jpg" alt="Accepted payments: Mastercard, Visa, DBBL Nexus, bKash, Rocket, Nagad, Upay and more" class="img-fluid img-thumbnail d-block"/>
                             </div>
                         </div>
                     </div>
                 </section>
-                <div class="bb-footer__bottom py-3">
-                    <div class="container d-flex flex-wrap justify-content-between gap-2 small">
-                        <span>© Bangla Bazar. All rights reserved.</span>
-                        <span>Fresh finds · Familiar flavours · Thoughtful service</span>
-                    </div>
-                </div>
             </div>
+        </xpath>
+    </template>
+
+    <template id="footer_copyright" inherit_id="website.footer_copyright_company_name" name="Bangla Bazar: copyright">
+        <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name me-2 small">Copyright &amp;copy; Innoveranext</span>
         </xpath>
     </template>
 </odoo>

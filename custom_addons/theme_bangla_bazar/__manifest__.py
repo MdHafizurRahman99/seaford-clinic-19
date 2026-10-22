@@ -1,6 +1,6 @@
 {
     'name': 'Bangla Bazar Website Theme',
-    'description': 'Warm editorial eCommerce theme for Bangla Bazar',
+    'description': 'Bangla Bazar grocery shop website, based on the previous Bangla Bazar website',
     'category': 'Theme/eCommerce',
     'sequence': 910,
     'version': '19.0.1.0.0',
@@ -13,16 +13,13 @@
         'data/pages/contact.xml',
         'data/pages/privacy.xml',
         'data/pages/cookie_policy.xml',
-        'data/pages/delivery.xml',
-        'data/pages/returns.xml',
         'data/menu.xml',
     ],
     'assets': {
         # Only website bundles: the shared variable bundles are also compiled
-        # into the backend and PDF reports of every company.
+        # into the backend and PDF reports of every company. Colours come from
+        # the website palette (set when the theme is applied).
         'web.assets_frontend': [
-            ('before', 'website/static/src/scss/bootstrap_overridden.scss',
-             'theme_bangla_bazar/static/src/scss/bootstrap_overridden.scss'),
             'theme_bangla_bazar/static/src/scss/theme.scss',
         ],
         'web.assets_tests': [

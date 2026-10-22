@@ -4,6 +4,11 @@ registry.category("web_tour.tours").add("bangla_bazar_contact_form", {
     url: "/contactus",
     steps: () => [
         {
+            content: "Accept cookies, like a first-time visitor",
+            trigger: "a#cookies-consent-all",
+            run: "click",
+        },
+        {
             content: "Fill name",
             trigger: "#contactus_form input[name=name]",
             run: "edit Karim Ahmed",
@@ -17,8 +22,8 @@ registry.category("web_tour.tours").add("bangla_bazar_contact_form", {
             run: "edit karim.contact@example.com",
         },
         {
-            trigger: "#contactus_form input[name=order_reference]",
-            run: "edit S00042",
+            trigger: "#contactus_form input[name=company]",
+            run: "edit Rahman Traders",
         },
         {
             trigger: "#contactus_form input[name=subject]",
@@ -36,7 +41,7 @@ registry.category("web_tour.tours").add("bangla_bazar_contact_form", {
         },
         {
             content: "Thank-you page is shown",
-            trigger: "h1:contains(your message has been sent)",
+            trigger: "h1:contains(Thank You)",
         },
     ],
 });

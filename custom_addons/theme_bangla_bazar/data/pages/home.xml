@@ -1,187 +1,198 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Home page of the previous (Odoo 18) Bangla Bazar website, rebuilt with Odoo 19 blocks. -->
     <template id="page_home" name="Bangla Bazar Home">
         <t t-call="website.layout">
-            <t t-set="additional_title">Bangla Bazar — বাংলার বাজার</t>
-            <t t-set="website_meta_description" t-value="'Shop Bangladeshi groceries, spices, snacks, household essentials and gifts online from Bangla Bazar.'"/>
+            <t t-set="pageName" t-value="'homepage'"/>
             <div id="wrap" class="oe_structure">
-                <section class="bb-hero" data-snippet="s_text_block">
-                    <div class="container">
-                        <div class="row align-items-center g-4 g-lg-5">
-                            <div class="col-lg-7">
-                                <span class="bb-kicker">Bangladesh, thoughtfully gathered</span>
-                                <h1 class="bb-hero__title">A familiar market, <em>closer to home.</em></h1>
-                                <p class="bb-hero__copy">
-                                    Pantry staples, family favourites, joyful gifts and handcrafted homeware—selected with the warmth and colour of a neighbourhood bazar.
-                                </p>
-                                <form action="/shop" method="get" role="search" class="bb-hero-search mt-4">
-                                    <label for="bb_hero_search" class="visually-hidden">Search products</label>
-                                    <i class="fa fa-search bb-hero-search__icon" aria-hidden="true"/>
-                                    <input id="bb_hero_search" type="search" name="search" class="form-control" placeholder="Search rice, spices, snacks…"/>
-                                    <button type="submit" class="btn btn-primary">Search</button>
-                                </form>
-                                <div class="d-flex flex-wrap gap-3 mt-4">
-                                    <a class="btn btn-primary btn-lg" href="/shop">Shop all products <i class="fa fa-arrow-right ms-2"/></a>
-                                    <a class="btn btn-outline-secondary btn-lg" href="/about-us">Meet Bangla Bazar</a>
+                <section class="s_carousel_wrapper p-0" data-vxml="001" data-vcss="001" data-snippet="s_carousel" data-name="Carousel">
+                    <div id="bbHomeCarousel" class="s_carousel s_carousel_default carousel carousel-fade slide o_cc o_cc2" data-bs-ride="true" data-bs-interval="3000">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active oe_img_bg o_bg_img_center o_cc o_cc5 pt224 pb224" style="background-image: url('/theme_bangla_bazar/static/src/img/banner_store.webp');" data-name="Slide">
+                                <div class="o_we_bg_filter bg-black-25"/>
+                                <div class="container oe_unremovable">
+                                    <div class="row">
+                                        <div class="carousel-content col-lg-12">
+                                            <h1 class="display-3-fs">Bangla Bazar Mirpur</h1>
+                                            <p class="display-3-fs">Fresh groceries, fast home delivery</p>
+                                            <p class="lead">Quality products, affordable prices, and quick delivery you can trust.</p>
+                                            <p class="pt-4">
+                                                <a class="btn btn-primary btn-lg mb-2 me-3" href="/shop">Shop Now</a>
+                                                <a class="btn btn-primary btn-lg mb-2" href="/contactus">Daily Deals</a>
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-lg-5">
-                                <div class="bb-hero__seal">
-                                    <div class="bb-hero__seal-card">
-                                        <img src="/theme_bangla_bazar/static/src/img/bangla_bazar_mark.svg" alt="Bangla Bazar woven basket mark"/>
-                                        <h2>বাংলা বাজার</h2>
-                                        <p>স্বাদে, স্মৃতিতে, প্রতিদিন</p>
-                                        <div class="mt-4 pt-3 border-top" style="border-color:rgba(255,255,255,.2)!important;">
-                                            <span class="small text-uppercase" style="letter-spacing:.16em;color:#F0B33A;">Dhaka · Home · Everywhere</span>
+                            <div class="carousel-item oe_img_bg o_bg_img_center o_cc o_cc5 pt224 pb224" style="background-image: url('/theme_bangla_bazar/static/src/img/banner_vegetables.webp');" data-name="Slide">
+                                <div class="o_we_bg_filter bg-black-25"/>
+                                <div class="container oe_unremovable">
+                                    <div class="row">
+                                        <div class="carousel-content col-lg-12">
+                                            <h2 class="display-3-fs">Bangla Bazar Mirpur</h2>
+                                            <p class="display-3-fs">Fresh groceries, fast home delivery</p>
+                                            <p class="lead">Quality products, affordable prices, and quick delivery you can trust.</p>
+                                            <p class="pt-4">
+                                                <a class="btn btn-primary btn-lg mb-2 me-3" href="/shop">Shop Now</a>
+                                                <a class="btn btn-primary btn-lg mb-2" href="/contactus">Daily Deals</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-item oe_img_bg o_bg_img_center o_cc o_cc5 pt224 pb224" style="background-image: url('/theme_bangla_bazar/static/src/img/banner_handicraft.webp');" data-name="Slide">
+                                <div class="o_we_bg_filter bg-black-25"/>
+                                <div class="container oe_unremovable">
+                                    <div class="row">
+                                        <div class="carousel-content col-lg-12">
+                                            <p class="display-3-fs">We have handcraft products.</p>
+                                            <p class="lead">Quality products, affordable prices, and quick delivery you can trust.</p>
+                                            <p class="pt-4">
+                                                <a class="btn btn-primary btn-lg mb-2 me-3" href="/shop">Shop Now</a>
+                                                <a class="btn btn-primary btn-lg mb-2" href="/contactus">Daily Deals</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-item oe_img_bg o_bg_img_center o_cc o_cc5 pt224 pb224" style="background-image: url('/theme_bangla_bazar/static/src/img/banner_grocery_box.webp');" data-name="Slide">
+                                <div class="o_we_bg_filter bg-black-25"/>
+                                <div class="container oe_unremovable">
+                                    <div class="row">
+                                        <div class="carousel-content col-lg-12">
+                                            <h2 class="display-3-fs">Bangla Bazar Mirpur</h2>
+                                            <p class="display-3-fs">Fresh groceries, fast home delivery</p>
+                                            <p class="lead">Quality products, affordable prices, and quick delivery you can trust.</p>
+                                            <p class="pt-4">
+                                                <a class="btn btn-primary btn-lg mb-2 me-3" href="/shop">Shop Now</a>
+                                                <a class="btn btn-primary btn-lg mb-2" href="/contactus">Daily Deals</a>
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </section>
-
-                <section class="bb-trust-strip" data-snippet="s_text_block">
-                    <div class="container">
-                        <div class="row text-center text-md-start">
-                            <div class="col-md-4 bb-trust-item"><i class="fa fa-shopping-basket me-2"/> Thousands of everyday essentials</div>
-                            <div class="col-md-4 bb-trust-item"><i class="fa fa-lock me-2"/> Secure online checkout</div>
-                            <div class="col-md-4 bb-trust-item"><i class="fa fa-comments me-2"/> Help from the Bangla Bazar team</div>
+                        <button class="carousel-control-prev o_not_editable" contenteditable="false" data-bs-target="#bbHomeCarousel" data-bs-slide="prev" aria-label="Previous" title="Previous">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next o_not_editable" contenteditable="false" data-bs-target="#bbHomeCarousel" data-bs-slide="next" aria-label="Next" title="Next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"/>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                        <div class="carousel-indicators o_not_editable">
+                            <button type="button" data-bs-target="#bbHomeCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Carousel indicator"/>
+                            <button type="button" data-bs-target="#bbHomeCarousel" data-bs-slide-to="1" aria-label="Carousel indicator"/>
+                            <button type="button" data-bs-target="#bbHomeCarousel" data-bs-slide-to="2" aria-label="Carousel indicator"/>
+                            <button type="button" data-bs-target="#bbHomeCarousel" data-bs-slide-to="3" aria-label="Carousel indicator"/>
                         </div>
                     </div>
                 </section>
 
-                <!-- Lists the website's eCommerce categories; hidden while there are none. -->
-                <section data-snippet="s_dynamic_snippet_category_list" data-name="Shop by category"
-                         class="s_dynamic_snippet_category_list oe_website_sale s_dynamic_category_clickable_items s_dynamic_snippet_category s_dynamic_category_no_arrows s_dynamic bb-dynamic-section bb-section--paper o_colored_level pt64 pb48"
-                         t-att-data-filter-id="request.env.ref('website_sale.dynamic_filter_category_list').id"
-                         data-template-key="website_sale.dynamic_filter_template_product_public_category_clickable_items"
-                         data-number-of-records="12" data-show-parent="true" data-columns="4" data-rounded="2"
-                         data-gap="2" data-size="medium" data-alignment="center" data-custom-template-data="{}">
-                    <div class="s_dynamic_snippet_container container">
-                        <div class="row s_nb_column_fixed">
-                            <section class="s_dynamic_snippet_title oe_unremovable oe_unmovable d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-lg-0 pb-3 pb-md-0 s_col_no_resize">
-                                <div>
-                                    <span class="bb-kicker">Explore the bazar</span>
-                                    <h2 class="h3 mt-2">Shop by category</h2>
-                                </div>
-                                <div><a title="See all" href="/shop">See all products<span class="fa fa-long-arrow-right ms-2"/></a></div>
-                            </section>
-                            <section class="s_dynamic_snippet_content oe_unremovable oe_unmovable o_not_editable col s_col_no_resize">
-                                <div class="css_non_editable_mode_hidden">
-                                    <div class="missing_option_warning alert alert-info fade show d-none d-print-none rounded-0">
-                                        Your Dynamic Snippet will be displayed here... This message is displayed because you did not provide enough options to retrieve its content.<br/>
-                                    </div>
-                                </div>
-                                <div class="dynamic_snippet_template"/>
-                            </section>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Newest published products of this website. -->
-                <section data-snippet="s_dynamic_snippet_products" data-name="New arrivals"
-                         class="s_dynamic_snippet_products oe_website_sale o_wsale_products_opt_layout_catalog o_wsale_products_opt_design_cards o_wsale_products_opt_name_color_regular o_wsale_products_opt_img_hover_zoom_out_light o_wsale_products_opt_cc1 o_wsale_products_opt_rounded_2 o_wsale_products_opt_name_size_body o_wsale_products_opt_actions_inline o_wsale_products_opt_wishlist_fixed o_wsale_products_opt_actions_theme o_wsale_products_opt_has_cta s_dynamic s_product_product_products_item bb-dynamic-section bb-section--cream o_colored_level pt64 pb64"
+                <section data-snippet="s_dynamic_snippet_products" data-name="Our latest Products"
+                         t-attf-class="s_dynamic_snippet_products oe_website_sale s_dynamic s_product_product_products_item o_colored_level pt32 pb32 #{website.shop_opt_products_design_classes or ''}"
                          t-att-data-filter-id="request.env.ref('website_sale.dynamic_filter_newest_products').id"
                          data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
                          data-number-of-records="16" data-product-category-id="all" data-show-variants="true"
-                         data-number-of-elements="4" data-number-of-elements-small-devices="2"
                          data-carousel-interval="5000" data-custom-template-data="{}">
                     <div class="s_dynamic_snippet_container container">
                         <div class="row s_nb_column_fixed">
-                            <section class="s_dynamic_snippet_title oe_unremovable oe_unmovable d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-lg-0 pb-3 pb-md-0 s_col_no_resize">
+                            <section class="s_dynamic_snippet_title oe_unremovable oe_unmovable d-flex flex-column flex-md-row justify-content-between mb-lg-0 pb-3 pb-md-0">
                                 <div>
-                                    <span class="bb-kicker">Just in</span>
-                                    <h2 class="h3 mt-2">New arrivals</h2>
+                                    <h4>Our latest Products</h4>
+                                    <p class="lead">Check out what's new!</p>
                                 </div>
-                                <div><a title="See all" href="/shop">See all products<span class="fa fa-long-arrow-right ms-2"/></a></div>
+                                <div><a title="See All" href="/shop">See all <i class="fa fa-long-arrow-right ms-2"/></a></div>
                             </section>
-                            <section class="s_dynamic_snippet_content oe_unremovable oe_unmovable o_not_editable col s_col_no_resize">
-                                <div class="css_non_editable_mode_hidden">
-                                    <div class="missing_option_warning alert alert-info fade show d-none d-print-none rounded-0">
-                                        Your Dynamic Snippet will be displayed here... This message is displayed because you did not provide enough options to retrieve its content.<br/>
-                                    </div>
-                                </div>
+                            <section class="s_dynamic_snippet_content oe_unremovable oe_unmovable o_not_editable col">
                                 <div class="dynamic_snippet_template"/>
                             </section>
                         </div>
                     </div>
                 </section>
 
-                <section class="bb-section bb-section--paper" data-snippet="s_text_block">
-                    <div class="container">
-                        <div class="row align-items-center g-4 g-lg-5">
-                            <div class="col-lg-5 order-lg-2">
-                                <span class="bb-kicker">One stock, online and in store</span>
-                                <h2 class="bb-section-title mt-3">What you see is connected to the shop.</h2>
-                                <p class="bb-section-lede">Our online catalogue and Bangla Bazar inventory work together, helping you shop with clearer availability and fewer surprises.</p>
-                                <a href="/shop" class="btn btn-primary mt-3">See what is in store</a>
-                            </div>
-                            <div class="col-lg-7 order-lg-1">
-                                <div class="bb-story-panel">
-                                    <div class="row g-4">
-                                        <div class="col-sm-6">
-                                            <i class="fa fa-search fa-2x mb-3" style="color:#C84A2F;"/>
-                                            <h4>Easy to discover</h4>
-                                            <p class="mb-0">Search familiar names, browse categories and open rich product pages.</p>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <i class="fa fa-truck fa-2x mb-3" style="color:#C84A2F;"/>
-                                            <h4>Delivered to you</h4>
-                                            <p class="mb-0">Choose a delivery option at checkout and follow your order from your account.</p>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <i class="fa fa-lock fa-2x mb-3" style="color:#C84A2F;"/>
-                                            <h4>Safer checkout</h4>
-                                            <p class="mb-0">Prices in Taka, clear totals and secure payment before you confirm.</p>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <i class="fa fa-comments fa-2x mb-3" style="color:#C84A2F;"/>
-                                            <h4>People to help</h4>
-                                            <p class="mb-0">Questions are handled by the same team that knows the shelves.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Most recently sold products; hidden until there are sales. -->
-                <section data-snippet="s_dynamic_snippet_products" data-name="Best sellers"
-                         class="s_dynamic_snippet_products oe_website_sale o_wsale_products_opt_layout_catalog o_wsale_products_opt_design_cards o_wsale_products_opt_name_color_regular o_wsale_products_opt_img_hover_zoom_out_light o_wsale_products_opt_cc1 o_wsale_products_opt_rounded_2 o_wsale_products_opt_name_size_body o_wsale_products_opt_actions_inline o_wsale_products_opt_wishlist_fixed o_wsale_products_opt_actions_theme o_wsale_products_opt_has_cta s_dynamic s_product_product_products_item bb-dynamic-section bb-section--cream o_colored_level pt64 pb64"
-                         t-att-data-filter-id="request.env.ref('website_sale.dynamic_filter_latest_sold_products').id"
+                <!-- Shows the products this visitor looked at; hidden until there are some. -->
+                <section data-snippet="s_dynamic_snippet_products" data-name="Recently Viewed"
+                         t-attf-class="s_dynamic_snippet_products oe_website_sale s_dynamic s_product_product_products_item o_colored_level pt32 pb32 #{website.shop_opt_products_design_classes or ''}"
+                         t-att-data-filter-id="request.env.ref('website_sale.dynamic_filter_latest_viewed_products').id"
                          data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
                          data-number-of-records="16" data-product-category-id="all" data-show-variants="true"
-                         data-number-of-elements="4" data-number-of-elements-small-devices="2"
                          data-carousel-interval="5000" data-custom-template-data="{}">
                     <div class="s_dynamic_snippet_container container">
                         <div class="row s_nb_column_fixed">
-                            <section class="s_dynamic_snippet_title oe_unremovable oe_unmovable d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-lg-0 pb-3 pb-md-0 s_col_no_resize">
-                                <div>
-                                    <span class="bb-kicker">Family favourites</span>
-                                    <h2 class="h3 mt-2">Best sellers</h2>
-                                </div>
-                                <div><a title="See all" href="/shop">See all products<span class="fa fa-long-arrow-right ms-2"/></a></div>
+                            <section class="s_dynamic_snippet_title oe_unremovable oe_unmovable d-flex flex-column flex-md-row justify-content-between mb-lg-0 pb-3 pb-md-0">
+                                <div><h4>Recently Viewed</h4></div>
+                                <div><a title="See All" href="/shop">See all <i class="fa fa-long-arrow-right ms-2"/></a></div>
                             </section>
-                            <section class="s_dynamic_snippet_content oe_unremovable oe_unmovable o_not_editable col s_col_no_resize">
-                                <div class="css_non_editable_mode_hidden">
-                                    <div class="missing_option_warning alert alert-info fade show d-none d-print-none rounded-0">
-                                        Your Dynamic Snippet will be displayed here... This message is displayed because you did not provide enough options to retrieve its content.<br/>
-                                    </div>
-                                </div>
+                            <section class="s_dynamic_snippet_content oe_unremovable oe_unmovable o_not_editable col">
                                 <div class="dynamic_snippet_template"/>
                             </section>
                         </div>
                     </div>
                 </section>
 
-                <section class="bb-section bb-section--paper" data-snippet="s_text_block">
+                <!-- The website's eCommerce categories; hidden while there are none. -->
+                <section data-snippet="s_dynamic_snippet_category_list" data-name="Shop by Category"
+                         class="s_dynamic_snippet_category_list oe_website_sale s_dynamic_category_clickable_items s_dynamic_snippet_category s_dynamic_category_no_arrows s_dynamic o_colored_level o_cc o_cc3 bg-100 pt64 pb64"
+                         t-att-data-filter-id="request.env.ref('website_sale.dynamic_filter_category_list').id"
+                         data-template-key="website_sale.dynamic_filter_template_product_public_category_clickable_items"
+                         data-number-of-records="12" data-show-parent="true" data-columns="6" data-rounded="2"
+                         data-gap="2" data-size="small" data-alignment="center" data-custom-template-data="{}">
+                    <div class="s_dynamic_snippet_container container">
+                        <div class="row s_nb_column_fixed">
+                            <section class="s_dynamic_snippet_title oe_unremovable oe_unmovable d-flex flex-column flex-md-row justify-content-between mb-lg-0 pb-3 pb-md-0">
+                                <div><h2 class="h3-fs text-o-color-5">Shop by Category</h2></div>
+                            </section>
+                            <section class="s_dynamic_snippet_content oe_unremovable oe_unmovable o_not_editable col">
+                                <div class="dynamic_snippet_template"/>
+                            </section>
+                        </div>
+                    </div>
+                </section>
+
+                <section data-snippet="s_dynamic_snippet_products" data-name="Products"
+                         t-attf-class="s_dynamic_snippet_products oe_website_sale s_dynamic s_product_product_products_item o_colored_level pt32 pb4 #{website.shop_opt_products_design_classes or ''}"
+                         t-att-data-filter-id="request.env.ref('website_sale.dynamic_filter_newest_products').id"
+                         data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
+                         data-number-of-records="16" data-product-category-id="all" data-show-variants="true"
+                         data-carousel-interval="5000" data-number-of-elements="3" data-number-of-elements-small-devices="1"
+                         data-extra-classes="o_carousel_multiple_rows" data-row-per-slide="2" data-arrow-position="bottom"
+                         data-custom-template-data="{}">
+                    <div class="s_dynamic_snippet_container container">
+                        <div class="row s_nb_column_fixed">
+                            <section class="s_dynamic_snippet_title oe_unremovable oe_unmovable d-none"/>
+                            <section class="s_dynamic_snippet_content oe_unremovable oe_unmovable o_not_editable col">
+                                <div class="dynamic_snippet_template"/>
+                            </section>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="s_media_list o_colored_level o_cc o_cc1 pt96 pb96" data-vcss="001" data-snippet="s_media_list" data-name="Media List">
                     <div class="container">
-                        <div class="bb-bangla-banner text-center">
-                            <h2 class="mb-3">দেশের স্বাদ, ঘরের আনন্দ</h2>
-                            <p class="lead mb-4">Find the things that taste, feel and look like home.</p>
-                            <a class="btn btn-light btn-lg" href="/shop">আজই কেনাকাটা করুন</a>
+                        <div class="row s_nb_column_fixed s_col_no_bgcolor">
+                            <div class="col-lg-12 s_media_list_item pt0 pb0" data-name="Media item">
+                                <div class="row s_col_no_resize s_col_no_bgcolor g-0 align-items-center flex-row-reverse shadow">
+                                    <div class="align-self-stretch s_media_list_img_wrapper col-lg-6">
+                                        <img src="/theme_bangla_bazar/static/src/img/delivery.webp" alt="Groceries ready for home delivery" class="s_media_list_img h-100 w-100 img img-fluid" loading="lazy"/>
+                                    </div>
+                                    <div class="s_media_list_body col-lg-6">
+                                        <h3>Fast Delivery in Mirpur</h3>
+                                        <p>Order online and we bring fresh vegetables, fruits and daily essentials from our store straight to your door.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 s_media_list_item pt0 pb0" data-name="Media item">
+                                <div class="row s_col_no_resize s_col_no_bgcolor g-0 align-items-center shadow">
+                                    <div class="align-self-stretch s_media_list_img_wrapper col-lg-6">
+                                        <img src="/theme_bangla_bazar/static/src/img/banner_store.webp" alt="Fresh produce on the shelves at Bangla Bazar" class="s_media_list_img h-100 w-100 img img-fluid" loading="lazy"/>
+                                    </div>
+                                    <div class="s_media_list_body col-lg-6">
+                                        <h3>Affordable Prices for<br/>Students and Families</h3>
+                                        <p>Everyday groceries at fair prices, so students and families can shop for the whole week with confidence.</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>

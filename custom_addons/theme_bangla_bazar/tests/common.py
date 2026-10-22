@@ -1,5 +1,8 @@
-THEME_URLS = ['/', '/about-us', '/contactus', '/privacy', '/cookie-policy', '/delivery-information', '/returns-refunds']
-THEME_MENUS = ['Home', 'Shop', 'About Us', 'Contact']
+THEME_URLS = ['/', '/about-us', '/contactus', '/privacy', '/cookie-policy']
+THEME_MENUS = ['Category', 'Shop', 'About Us', 'Contact us']
+# Text that only the Bangla Bazar header and footer contain.
+HEADER_MARKER = 'Call for Order'
+FOOTER_MARKER = 'your trusted online grocery store'
 
 
 def website_snapshot(website):

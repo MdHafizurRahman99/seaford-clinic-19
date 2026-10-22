@@ -42,21 +42,52 @@ class TestBanglaBazarThemeIsolation(BanglaBazarWebsiteMixin, TransactionCase):
     def test_main_menu(self):
         menus = self._theme_menus()
         self.assertEqual(menus.mapped('name'), THEME_MENUS)
-        self.assertEqual(menus.mapped('url'), ['/', '/shop', '/about-us', '/contactus'])
+        self.assertEqual(menus.mapped('url'), ['#', '/shop', '/about-us', '/contactus'])
         self.assertEqual(
             menus.filtered('page_id').mapped('page_id.website_id'), self.website,
             "Menu pages must point to this website's copies")
+        category_menu = menus[0]
+        self.assertTrue(category_menu.is_mega_menu, "Category must be a mega menu")
+        self.assertIn('fetchEcomCategories', category_menu.mega_menu_classes)
 
-    def test_header_and_footer_enabled_only_here(self):
+    def test_category_mega_menu_lists_shop_categories(self):
+        category = self.env['product.public.category'].create({'name': 'BB Test Spices'})
+        self.env['product.template'].create({
+            'name': 'BB Test Turmeric', 'list_price': 40, 'company_id': self.company.id,
+            'is_published': True, 'public_categ_ids': [(4, category.id)],
+        })
+        self.env['theme.utils'].with_context(website_id=self.website.id)._theme_bangla_bazar_create_category_menu(self.website)
+        menu = self.env['website.menu'].search([('website_id', '=', self.website.id), ('name', '=', 'Category')], order='id desc', limit=1)
+        self.assertIn('BB Test Spices', menu.mega_menu_content)
+        self.assertIn(f'/shop/category/{category.id}', menu.mega_menu_content)
+
+    def test_header_and_footer_layout_only_here(self):
         View = self.env['ir.ui.view'].with_context(active_test=False)
-        for key in ('theme_bangla_bazar.market_notice_bar', 'theme_bangla_bazar.market_footer'):
+        for key in ('theme_bangla_bazar.header_call_for_order', 'theme_bangla_bazar.header_no_call_to_action',
+                    'theme_bangla_bazar.footer_descriptive_content', 'theme_bangla_bazar.footer_copyright'):
             views = View.search([('key', '=', key)])
             self.assertEqual(views.website_id, self.website, f"{key} must only exist on the Bangla Bazar website")
             self.assertTrue(all(views.mapped('active')), f"{key} must be active")
+        expected = {
+            'website.template_header_boxed': True,
+            'website.template_header_default': False,
+            'website.header_navbar_pills_style': True,
+            'website.template_footer_descriptive': True,
+            'portal.user_sign_in': False,
+        }
+        for key, active in expected.items():
+            view = View.search([('key', '=', key), ('website_id', '=', self.website.id)])
+            self.assertEqual(view.active, active, f"{key} on the Bangla Bazar website")
 
     def test_placeholder_logo_replaced(self):
         self.assertTrue(self.website.logo)
         self.assertNotEqual(self.website.logo, self.website._default_logo(), "The website still shows 'Your Logo'")
+        self.assertNotEqual(self.website.favicon, self.website._default_favicon(), "The website still shows Odoo's favicon")
+
+    def test_page_seo_from_previous_website(self):
+        home = self.env['website.page'].search([('website_id', '=', self.website.id), ('url', '=', '/')])
+        self.assertEqual(home.website_meta_title, 'Bangla Bazar – Online & Retail Grocery Store in Mirpur Dhaka')
+        self.assertIn('grocery store in mirpur', home.website_meta_keywords)
 
     def test_default_product_promises_hidden(self):
         terms = self.env['ir.ui.view'].with_context(active_test=False).search([
@@ -82,12 +113,7 @@ class TestBanglaBazarThemeIsolation(BanglaBazarWebsiteMixin, TransactionCase):
 
     def test_styles_only_on_bangla_website(self):
         urls = self._bundle_urls('web.assets_frontend', self.website)
-        overrides = '/theme_bangla_bazar/static/src/scss/bootstrap_overridden.scss'
-        self.assertIn(overrides, urls)
         self.assertIn('/theme_bangla_bazar/static/src/scss/theme.scss', urls)
-        self.assertLess(
-            urls.index(overrides), urls.index('/website/static/src/scss/bootstrap_overridden.scss'),
-            "Bangla Bazar Bootstrap overrides must load before website's defaults")
         for website in self.other_websites:
             leaked = [url for url in self._bundle_urls('web.assets_frontend', website) if '/theme_bangla_bazar/' in url]
             self.assertFalse(leaked, f"Bangla Bazar styles load on {website.name}")
@@ -114,21 +140,35 @@ class TestBanglaBazarThemeIsolation(BanglaBazarWebsiteMixin, TransactionCase):
         ]), "A website without a theme must keep its cart icon")
 
     def test_shop_configured_only_on_bangla_website(self):
-        self.assertEqual(self.website.shop_ppr, 4)
-        self.assertIn('o_wsale_products_opt_has_cta', self.website.shop_opt_products_design_classes)
+        self.assertEqual((self.website.shop_ppr, self.website.shop_ppg), (4, 20))
+        self.assertTrue(self.website.cookies_bar)
+        self.assertTrue(self.website.prevent_zero_price_sale)
         palette = self.env['ir.attachment'].search([
             ('url', '=like', '/_custom/web.assets_frontend/website/static/src/scss/options/colors/user_color_palette.scss'),
         ])
         self.assertEqual(palette.website_id, self.website, "The brand palette must be saved for this website only")
-        self.assertIn('#C84A2F', palette.raw.decode())
+        self.assertIn('#c49a1e', palette.raw.decode())
+
+    def test_shop_categories_in_left_column(self):
+        View = self.env['ir.ui.view'].with_context(active_test=False)
+        expected = {
+            'website_sale.products_categories': True,
+            'website_sale.option_collapse_products_categories': True,
+            'website_sale.products_categories_top': False,
+            'website_sale.products_attributes_top': True,
+            'website_sale.product_comment': True,
+        }
+        for key, active in expected.items():
+            view = View.search([('key', '=', key), ('website_id', '=', self.website.id)])
+            self.assertEqual(view.active, active, f"{key} on the Bangla Bazar website")
 
     def test_home_page_storefront_blocks(self):
         home = self.env['website.page'].search([('website_id', '=', self.website.id), ('url', '=', '/')])
         arch = home.view_id.arch_db
-        for snippet in ('s_dynamic_snippet_category_list', 's_dynamic_snippet_products', 'bb-hero-search'):
+        for snippet in ('s_carousel', 's_dynamic_snippet_category_list', 's_dynamic_snippet_products', 's_media_list'):
             self.assertIn(snippet, arch)
         for filter_xmlid in ('website_sale.dynamic_filter_newest_products',
-                             'website_sale.dynamic_filter_latest_sold_products',
+                             'website_sale.dynamic_filter_latest_viewed_products',
                              'website_sale.dynamic_filter_category_list'):
             self.assertTrue(self.env.ref(filter_xmlid), f"{filter_xmlid} is used by the home page")
 
@@ -165,7 +205,7 @@ class TestBanglaBazarThemeIsolation(BanglaBazarWebsiteMixin, TransactionCase):
             ('website_id', '=', self.website.id), ('url', '=', '/about-us'),
         ]).view_id
         # Saving from the website editor writes `arch`, which flags arch_updated.
-        about_view.write({'arch': about_view.arch_db.replace('Our story', 'Our family story')})
+        about_view.write({'arch': about_view.arch_db.replace('Welcome To', 'Welcome to our family')})
         self.assertTrue(about_view.arch_updated)
 
         # Module update (-u) reloads the theme without the one-time set-up.
@@ -174,5 +214,5 @@ class TestBanglaBazarThemeIsolation(BanglaBazarWebsiteMixin, TransactionCase):
 
         self.assertTrue(custom_menu.exists(), "A theme update must not delete menus added by staff")
         self.assertEqual(self._theme_menus().mapped('name'), THEME_MENUS + ['Eid Specials'])
-        self.assertIn('Our family story', about_view.arch_db, "A theme update must keep page edits")
+        self.assertIn('Welcome to our family', about_view.arch_db, "A theme update must keep page edits")
         self.test_single_homepage()

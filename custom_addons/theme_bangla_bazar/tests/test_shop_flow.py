@@ -3,7 +3,7 @@ import lxml.html
 from odoo.tests import HOST, HttpCase, tagged
 from odoo.tools import config
 
-from .common import THEME_URLS, BanglaBazarWebsiteMixin
+from .common import FOOTER_MARKER, HEADER_MARKER, THEME_URLS, BanglaBazarWebsiteMixin
 
 
 @tagged('post_install', '-at_install')
@@ -42,33 +42,35 @@ class TestBanglaBazarShop(BanglaBazarWebsiteMixin, HttpCase):
     def test_public_pages_render_with_theme(self):
         for url in THEME_URLS + ['/shop', '/shop/cart', '/web/login']:
             html = self._get(url).text
-            self.assertIn('bb-market-notice', html, f"{url} is missing the Bangla Bazar header")
-            self.assertIn('bb-footer', html, f"{url} is missing the Bangla Bazar footer")
+            self.assertIn(HEADER_MARKER, html, f"{url} is missing the Bangla Bazar header")
+            self.assertIn(FOOTER_MARKER, html, f"{url} is missing the Bangla Bazar footer")
+            self.assertIn('/theme_bangla_bazar/static/src/img/paystation.png', html)
             self.assertNotIn('Seaford', html, f"{url} shows clinic content")
 
     def test_no_odoo_placeholder_content(self):
-        placeholders = ('555-555-5556', 'yourcompany.example.com', 'money-back guarantee', 'Your Company')
+        placeholders = ('555-555-5556', 'yourcompany.example.com', 'money-back guarantee', 'Your Company',
+                        'Designed for companies', 'My Company', 'Company name')
         for url in THEME_URLS + ['/shop', self.rice.website_url, '/shop/cart', '/contactus-thank-you']:
             html = self._get(url).text
             for placeholder in placeholders:
                 self.assertNotIn(placeholder, html, f"{url} shows Odoo placeholder text {placeholder!r}")
 
     def test_page_titles(self):
+        # Titles and descriptions of the previous Bangla Bazar website.
         expected = {
-            '/': 'Bangla Bazar',
-            '/about-us': 'About Bangla Bazar',
-            '/contactus': 'Contact Bangla Bazar',
+            '/': 'Bangla Bazar – Online & Retail Grocery Store in Mirpur Dhaka',
+            '/about-us': 'Bangla Bazar',
+            '/contactus': 'Bangla Bazar',
             '/privacy': 'Privacy Policy',
             '/cookie-policy': 'Cookie Policy',
-            '/delivery-information': 'Delivery Information',
-            '/returns-refunds': 'Returns',
         }
         for url, title in expected.items():
             tree = lxml.html.fromstring(self._get(url).content)
             self.assertIn(title, tree.findtext('.//title'), f"{url} has the wrong <title>")
             self.assertEqual(len(tree.xpath('//main//h1')), 1, f"{url} must have exactly one <h1>")
-            description = tree.xpath('//meta[@name="description"]/@content')
-            self.assertTrue(description and len(description[0]) > 50, f"{url} needs a meta description")
+            if url in ('/', '/about-us', '/contactus'):
+                description = tree.xpath('//meta[@name="description"]/@content')
+                self.assertTrue(description and len(description[0]) > 50, f"{url} needs a meta description")
 
     def test_contact_details_visible_to_public(self):
         html = self._get('/contactus').text
@@ -86,11 +88,11 @@ class TestBanglaBazarShop(BanglaBazarWebsiteMixin, HttpCase):
         self.assertEqual(len(mail), 1, "The contact form must create exactly one email")
         self.assertEqual(mail.email_to, self.company.email)
         self.assertIn('Delivery time to Mirpur', mail.subject)
-        self.assertIn('S00042', mail.body_html)
+        self.assertIn('Rahman Traders', mail.body_html)
 
     def test_unknown_page_is_themed_404(self):
         html = self._get('/this-page-does-not-exist', expected_status=404).text
-        self.assertIn('bb-footer', html)
+        self.assertIn(FOOTER_MARKER, html)
 
     def test_internal_links_resolve(self):
         hrefs = {}
@@ -132,8 +134,8 @@ class TestBanglaBazarShop(BanglaBazarWebsiteMixin, HttpCase):
     def test_other_website_untouched(self):
         # Requests to another host resolve to the default (clinic) website.
         html = self._get('/', host='localhost').text
-        self.assertNotIn('bb-market-notice', html)
-        self.assertNotIn('bb-footer', html)
+        self.assertNotIn(HEADER_MARKER, html)
+        self.assertNotIn(FOOTER_MARKER, html)
         tree = lxml.html.fromstring(html)
         for cart in tree.xpath('//li[contains(@class, "o_wsale_my_cart")]'):
             self.assertIn('d-none', cart.get('class'), "The clinic website shows an eCommerce cart")
