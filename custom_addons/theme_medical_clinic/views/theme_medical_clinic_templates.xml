@@ -102,8 +102,7 @@
                             </p>
                         </div>
                         <div class="col-md-6 text-md-end">
-                            <a href="#" style="color: rgba(255,255,255,0.5); font-size: 0.8rem; text-decoration: none; margin-left: 1rem;">Privacy Policy</a>
-                            <a href="#" style="color: rgba(255,255,255,0.5); font-size: 0.8rem; text-decoration: none; margin-left: 1rem;">Terms of Service</a>
+                            <!-- Privacy Policy / Terms of Service links: add back once the pages exist. -->
                         </div>
                     </div>
                 </div>

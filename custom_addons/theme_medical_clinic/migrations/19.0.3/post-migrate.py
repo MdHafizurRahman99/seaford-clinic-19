@@ -3,9 +3,10 @@
 The page/menu data files are ``noupdate="1"``, so a normal module upgrade
 leaves existing records untouched. Apply only the needed changes:
 
-* Home and Our Team pages: reload from their files (new doctor cards)
-* Contact page: reload from its file (replaces the old "(03) 0000 0000"
-  placeholder with the clinic phone number)
+* Home and Our Team pages: reload from their files (new doctor cards,
+  placeholder testimonials and "Nurse Jane" removed)
+* Contact page: reload from its file (clinic phone number instead of the
+  "(03) 0000 0000" placeholder; placeholder fax removed)
 * Home page moves from /homepage to /
 * Coming soon page moves to /coming-soon and is unpublished
 * Home menu points at the Home page

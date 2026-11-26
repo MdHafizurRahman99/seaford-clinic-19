@@ -14,6 +14,12 @@
         }
     }
 
+    // Privacy Policy / Terms of Service point to "#" (no pages yet). The live
+    // footer is an editor-edited copy, so hide them here instead of rewriting it.
+    #footer a[href="#"] {
+        display: none;
+    }
+
     #o_footer_scrolltop {
         background-color: #2E8B57;
         border-color: #2E8B57;
