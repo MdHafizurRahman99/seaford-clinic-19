@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--
+    Fixed navigation for Seaford Central (same approach as the East theme).
+    The links are written here instead of read from website.menu records,
+    because menus created by another theme get copied into every website's
+    top menu. Enabled for the website in _theme_medical_clinic_post_copy.
+    priority 99: applied after the other website.layout extensions (the top
+    bar is inserted before header#top, so it must run first).
+-->
+<template id="custom_central_header" inherit_id="website.layout" name="Seaford Central Header" active="False" priority="99">
+    <xpath expr="//header[@id='top']" position="replace">
+        <header id="central-clinic-header" class="central-clinic-header">
+            <nav class="navbar navbar-expand-lg central-header-bar" data-name="Custom Header">
+                <div class="container">
+
+                    <a href="/" class="navbar-brand d-flex align-items-center text-decoration-none" data-name="Brand">
+                        <img t-att-src="website.image_url(website, 'logo')" class="central-logo me-2" alt="Seaford Central Medical Clinic logo"/>
+                        <span class="central-brand-name">SEAFORD CENTRAL MEDICAL CLINIC</span>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#centralMainMenu" aria-controls="centralMainMenu"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"/>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="centralMainMenu" data-name="Main Menu">
+                        <t t-set="current_path" t-value="request.httprequest.path if request else ''"/>
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a href="/" t-attf-class="nav-link #{'active' if current_path == '/' else ''}">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/services" t-attf-class="nav-link #{'active' if current_path == '/services' else ''}">Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/our-team" t-attf-class="nav-link #{'active' if current_path == '/our-team' else ''}">Our Team</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/appointments" t-attf-class="nav-link #{'active' if current_path == '/appointments' else ''}">Appointments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/about-us" t-attf-class="nav-link #{'active' if current_path == '/about-us' else ''}">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/contact" t-attf-class="nav-link #{'active' if current_path == '/contact' else ''}">Contact Us</a>
+                            </li>
+                        </ul>
+
+                        <a href="/appointments" class="btn central-book-online" data-name="Book Online Button">
+                            <i class="fa fa-calendar-check-o me-1"/>
+                            <span>Book Online</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    </xpath>
+</template>
+
+</odoo>

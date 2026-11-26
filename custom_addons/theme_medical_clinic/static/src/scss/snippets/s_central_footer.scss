@@ -1,0 +1,28 @@
+// Seaford Central footer fixes.
+// Theme stylesheets load on every website, and #footer / #o_footer_scrolltop
+// exist on both clinic sites, so scope to pages that use the Central header.
+
+#wrapwrap:has(.central-clinic-header) {
+    // The website builder removed the inline link colour from the footer
+    // links, so they fell back to the default (purple) link colour.
+    #footer a {
+        color: rgba(255, 255, 255, 0.7);
+
+        &:hover,
+        &:focus {
+            color: #66CDAA;
+        }
+    }
+
+    #o_footer_scrolltop {
+        background-color: #2E8B57;
+        border-color: #2E8B57;
+        color: #FFFFFF;
+
+        &:hover,
+        &:focus {
+            background-color: #1A3C34;
+            border-color: #1A3C34;
+        }
+    }
+}

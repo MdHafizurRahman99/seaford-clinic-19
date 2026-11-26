@@ -4,9 +4,14 @@ The page/menu data files are ``noupdate="1"``, so a normal module upgrade
 leaves existing records untouched. Apply only the needed changes:
 
 * Home and Our Team pages: reload from their files (new doctor cards)
+* Contact page: reload from its file (replaces the old "(03) 0000 0000"
+  placeholder with the clinic phone number)
 * Home page moves from /homepage to /
 * Coming soon page moves to /coming-soon and is unpublished
 * Home menu points at the Home page
+
+The new fixed header (views/custom_header.xml) is enabled by the theme's
+post-copy hook, which runs at the end of the upgrade.
 """
 from odoo import SUPERUSER_ID, api
 from odoo.tools import convert_file
@@ -19,7 +24,7 @@ def migrate(cr, version):
         return
     env = api.Environment(cr, SUPERUSER_ID, {})
 
-    for filename in ('data/pages/home.xml', 'data/pages/team.xml'):
+    for filename in ('data/pages/home.xml', 'data/pages/team.xml', 'data/pages/contact.xml'):
         convert_file(env, MODULE, filename, {}, mode='init', noupdate=True)
 
     home_page = env.ref(f'{MODULE}.page_home', raise_if_not_found=False)
@@ -27,7 +32,12 @@ def migrate(cr, version):
     menu_home = env.ref(f'{MODULE}.menu_home', raise_if_not_found=False)
 
     if coming_soon:
-        coming_soon.write({'url': '/coming-soon', 'is_published': False})
+        coming_soon.write({'is_published': False})
+        # Set the URL directly: website.page.write() also rewrites the URL of
+        # every menu linked to the page, including other websites' menus.
+        env.flush_all()
+        cr.execute("UPDATE website_page SET url = '/coming-soon' WHERE id = %s", [coming_soon.id])
+        coming_soon.invalidate_recordset(['url'])
     if home_page:
         # website.page.write() would make "/" unique per website and turn it
         # into "/-1" (the archived default homepage still owns "/"). The

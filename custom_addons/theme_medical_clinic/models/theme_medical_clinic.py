@@ -80,6 +80,10 @@ class ThemeMedicalClinic(models.AbstractModel):
     def _theme_medical_clinic_post_copy(self, mod):
         self.enable_view('theme_medical_clinic.header_top_bar')
         self.enable_view('theme_medical_clinic.custom_footer')
+        self.enable_view('theme_medical_clinic.custom_central_header')
+        # Hide Odoo's default "Copyright © Company name" bar; the custom
+        # footer has its own copyright line.
+        self.enable_view('website.footer_no_copyright')
         self.enable_view('website.option_footer_scrolltop')
 
         website = self.env['website'].get_current_website()
