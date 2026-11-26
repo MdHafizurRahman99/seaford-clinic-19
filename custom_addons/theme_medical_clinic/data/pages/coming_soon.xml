@@ -3,9 +3,9 @@
 
 <record id="page_coming_soon" model="website.page">
     <field name="name">Coming Soon</field>
-    <field name="is_published" eval="True"/>
+    <field name="is_published" eval="False"/>
     <field name="key">theme_medical_clinic.page_coming_soon</field>
-    <field name="url">/</field>
+    <field name="url">/coming-soon</field>
     <field name="type">qweb</field>
     <field name="arch" type="xml">
         <t t-name="theme_medical_clinic.page_coming_soon">
@@ -25,7 +25,7 @@
                                         Our new website is on the way.
                                     </p>
                                     <div class="clinic-coming-soon__actions">
-                                        <a href="/homepage" class="btn btn-light">View Current Homepage</a>
+                                        <a href="/" class="btn btn-light">View Current Homepage</a>
                                     </div>
                                 </div>
                             </div>

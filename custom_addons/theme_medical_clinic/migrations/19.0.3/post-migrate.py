@@ -1,0 +1,39 @@
+"""Take Seaford Central live and refresh the doctor listings.
+
+The page/menu data files are ``noupdate="1"``, so a normal module upgrade
+leaves existing records untouched. Apply only the needed changes:
+
+* Home and Our Team pages: reload from their files (new doctor cards)
+* Home page moves from /homepage to /
+* Coming soon page moves to /coming-soon and is unpublished
+* Home menu points at the Home page
+"""
+from odoo import SUPERUSER_ID, api
+from odoo.tools import convert_file
+
+MODULE = 'theme_medical_clinic'
+
+
+def migrate(cr, version):
+    if not version:
+        return
+    env = api.Environment(cr, SUPERUSER_ID, {})
+
+    for filename in ('data/pages/home.xml', 'data/pages/team.xml'):
+        convert_file(env, MODULE, filename, {}, mode='init', noupdate=True)
+
+    home_page = env.ref(f'{MODULE}.page_home', raise_if_not_found=False)
+    coming_soon = env.ref(f'{MODULE}.page_coming_soon', raise_if_not_found=False)
+    menu_home = env.ref(f'{MODULE}.menu_home', raise_if_not_found=False)
+
+    if coming_soon:
+        coming_soon.write({'url': '/coming-soon', 'is_published': False})
+    if home_page:
+        # website.page.write() would make "/" unique per website and turn it
+        # into "/-1" (the archived default homepage still owns "/"). The
+        # coming soon page used "/" the same way, so set it directly.
+        env.flush_all()
+        cr.execute("UPDATE website_page SET url = '/' WHERE id = %s", [home_page.id])
+        home_page.invalidate_recordset(['url'])
+    if menu_home and home_page:
+        menu_home.write({'page_id': home_page.id, 'url': '/'})

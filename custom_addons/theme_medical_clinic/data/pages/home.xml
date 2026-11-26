@@ -5,7 +5,7 @@
     <field name="name">Home</field>
     <field name="is_published" eval="True"/>
     <field name="key">theme_medical_clinic.page_home</field>
-    <field name="url">/homepage</field>
+    <field name="url">/</field>
     <field name="type">qweb</field>
     <field name="arch" type="xml">
         <t t-name="theme_medical_clinic.page_home">
@@ -186,39 +186,55 @@
                                 </p>
                             </div>
                             <div class="row g-4 justify-content-center">
-                                <div class="col-lg-4 col-md-6">
+                                <div class="col-lg-3 col-md-6">
                                     <div class="card h-100 text-center border-0 bg-white" style="border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
-                                        <div class="card-body py-5">
-                                            <img alt="Doctor" class="rounded-circle mb-3"
-                                                 src="/theme_medical_clinic/static/src/img/content/doctor_placeholder.png"
-                                                 style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #66CDAA;"/>
-                                            <h4 style="font-weight: 700; color: #1A3C34;">Dr. Sarah Johnson</h4>
-                                            <p style="color: #2E8B57; font-weight: 600; font-size: 0.875rem;">General Practitioner</p>
-                                            <p class="small text-muted">Specialising in family medicine with over 15 years of comprehensive healthcare experience.</p>
+                                        <div class="card-body py-5 d-flex flex-column">
+                                            <img alt="Dr Atef Griss" class="rounded-circle mb-3 mx-auto" src="/theme_medical_clinic/static/src/img/content/doctor_placeholder.png" style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #66CDAA;"/>
+                                            <h4 style="font-weight: 700; color: #1A3C34;">Dr Atef Griss</h4>
+                                            <p class="mb-1" style="color: #2E8B57; font-weight: 600; font-size: 0.875rem;">General Practitioner</p>
+                                            <p class="small text-muted">FRACGP, MBBCh</p>
+                                            <div class="mt-auto">
+                                                <a href="https://www.hotdoc.com.au/medical-centres/seaford-VIC-3198/seaford-central-medical-clinic/doctors/dr-atef-griss" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background-color: #2E8B57; color: white; border-radius: 14px 0px 14px 0px; padding: 0.5rem 1.25rem; font-weight: 600;">Book Online</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-4 col-md-6">
+                                <div class="col-lg-3 col-md-6">
                                     <div class="card h-100 text-center border-0 bg-white" style="border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
-                                        <div class="card-body py-5">
-                                            <img alt="Doctor" class="rounded-circle mb-3"
-                                                 src="/theme_medical_clinic/static/src/img/content/doctor_placeholder.png"
-                                                 style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #66CDAA;"/>
-                                            <h4 style="font-weight: 700; color: #1A3C34;">Dr. Michael Chen</h4>
-                                            <p style="color: #2E8B57; font-weight: 600; font-size: 0.875rem;">Paediatrician</p>
-                                            <p class="small text-muted">Dedicated to providing gentle, thorough care for children from newborns to adolescents.</p>
+                                        <div class="card-body py-5 d-flex flex-column">
+                                            <img alt="Dr Adel Botrous" class="rounded-circle mb-3 mx-auto" src="/theme_medical_clinic/static/src/img/content/doctor_placeholder.png" style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #66CDAA;"/>
+                                            <h4 style="font-weight: 700; color: #1A3C34;">Dr Adel Botrous</h4>
+                                            <p class="mb-1" style="color: #2E8B57; font-weight: 600; font-size: 0.875rem;">General Practitioner</p>
+                                            <p class="small text-muted">FRACGP, MBBCh</p>
+                                            <div class="mt-auto">
+                                                <a href="https://www.hotdoc.com.au/medical-centres/seaford-VIC-3198/seaford-central-medical-clinic/doctors/dr-adel-botrous" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background-color: #2E8B57; color: white; border-radius: 14px 0px 14px 0px; padding: 0.5rem 1.25rem; font-weight: 600;">Book Online</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-4 col-md-6">
+                                <div class="col-lg-3 col-md-6">
                                     <div class="card h-100 text-center border-0 bg-white" style="border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
-                                        <div class="card-body py-5">
-                                            <img alt="Doctor" class="rounded-circle mb-3"
-                                                 src="/theme_medical_clinic/static/src/img/content/doctor_placeholder.png"
-                                                 style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #66CDAA;"/>
-                                            <h4 style="font-weight: 700; color: #1A3C34;">Dr. Emily Williams</h4>
-                                            <p style="color: #2E8B57; font-weight: 600; font-size: 0.875rem;">Dermatologist</p>
-                                            <p class="small text-muted">Expert in skin health, offering diagnostic and cosmetic dermatology services.</p>
+                                        <div class="card-body py-5 d-flex flex-column">
+                                            <img alt="Dr (Mrs) Malaka Bedirian" class="rounded-circle mb-3 mx-auto" src="/theme_medical_clinic/static/src/img/content/doctor_placeholder.png" style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #66CDAA;"/>
+                                            <h4 style="font-weight: 700; color: #1A3C34;">Dr (Mrs) Malaka Bedirian</h4>
+                                            <p class="mb-1" style="color: #2E8B57; font-weight: 600; font-size: 0.875rem;">General Practitioner</p>
+                                            <p class="small text-muted">FRACGP, MBBCh</p>
+                                            <div class="mt-auto">
+                                                <a href="https://www.hotdoc.com.au/medical-centres/seaford-VIC-3198/seaford-central-medical-clinic/doctors/dr-mrs-malaka-bedirian" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background-color: #2E8B57; color: white; border-radius: 14px 0px 14px 0px; padding: 0.5rem 1.25rem; font-weight: 600;">Book Online</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="card h-100 text-center border-0 bg-white" style="border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+                                        <div class="card-body py-5 d-flex flex-column">
+                                            <img alt="Dr Palash Debnath" class="rounded-circle mb-3 mx-auto" src="/theme_medical_clinic/static/src/img/content/doctor_placeholder.png" style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #66CDAA;"/>
+                                            <h4 style="font-weight: 700; color: #1A3C34;">Dr Palash Debnath</h4>
+                                            <p class="mb-1" style="color: #2E8B57; font-weight: 600; font-size: 0.875rem;">General Practitioner</p>
+                                            <p class="small text-muted">MBBS</p>
+                                            <div class="mt-auto">
+                                                <a href="https://www.hotdoc.com.au/medical-centres/seaford-VIC-3198/seaford-central-medical-clinic/doctors/dr-palash-debnath-2" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background-color: #2E8B57; color: white; border-radius: 14px 0px 14px 0px; padding: 0.5rem 1.25rem; font-weight: 600;">Book Online</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

@@ -3,7 +3,7 @@
     'description': 'Professional sea-green website theme for Seaford Central Medical Clinic',
     'category': 'Theme/Medical',
     'sequence': 900,
-    'version': '19.0.2',
+    'version': '19.0.3',
     'depends': ['website'],
     'data': [
         'data/generate_primary_template.xml',
@@ -17,13 +17,13 @@
         'views/snippets/s_patient_testimonials.xml',
         'views/snippets/s_accreditations.xml',
         'views/snippets/snippets.xml',
+        'data/pages/coming_soon.xml',
         'data/pages/home.xml',
         'data/pages/about.xml',
         'data/pages/services.xml',
         'data/pages/team.xml',
         'data/pages/appointments.xml',
         'data/pages/contact.xml',
-        'data/pages/coming_soon.xml',
         'data/menu.xml',
     ],
     'assets': {
