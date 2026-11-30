@@ -3,7 +3,7 @@
     'description': 'Professional sea-green website theme for Seaford EastMedical Clinic',
     'category': 'Theme/Medical',
     'sequence': 900,
-    'version': '19.0.3',
+    'version': '19.0.4',
     'depends': ['website'],
     'data': [
         'security/ir.model.access.csv',

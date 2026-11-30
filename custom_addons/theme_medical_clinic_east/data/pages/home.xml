@@ -893,62 +893,6 @@
                         </div>
                     </section>
 
-                    <section class="py-section" style="background: var(--white);">
-                        <div class="container">
-                            <div class="text-center" style="margin-bottom: 64px;">
-                                <span class="tag-label">Patient Feedback</span>
-                                <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; margin-bottom: 0;">
-                                    What Our Patients Say
-                                </h2>
-                                <div class="rule rule-center"></div>
-                                <p class="section-subcopy">
-                                    We focus on continuity, clear explanations, and respectful care at every stage of your health journey.
-                                </p>
-                            </div>
-                            <div class="row g-4">
-                                <div class="col-lg-4">
-                                    <div class="testi-card">
-                                        <span class="testi-quote-icon">"</span>
-                                        <div class="testi-stars">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <p class="testi-text">The team here truly cares. Thorough, kind and professional - best clinic I've experienced. I always feel listened to and never rushed.</p>
-                                        <p class="testi-author">Sarah M.</p>
-                                        <span class="testi-role">Patient since 2019</span>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="testi-card" style="background: var(--teal-900); border-color: var(--teal-900);">
-                                        <span class="testi-quote-icon" style="color: rgba(78,236,234,0.3);">"</span>
-                                        <div class="testi-stars" style="color: #f59e0b;">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <p class="testi-text" style="color: rgba(255,255,255,0.8);">Warm atmosphere, friendly staff and easy online booking. Found my new regular clinic - couldn't be happier.</p>
-                                        <p class="testi-author" style="color: white;">James T.</p>
-                                        <span class="testi-role" style="color: rgba(255,255,255,0.5);">Patient since 2021</span>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="testi-card">
-                                        <span class="testi-quote-icon">"</span>
-                                        <div class="testi-stars">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <p class="testi-text">Listened carefully and explained everything clearly. As a new patient I felt immediately at ease - fantastic experience from start to finish.</p>
-                                        <p class="testi-author">Rachel K.</p>
-                                        <span class="testi-role">Patient since 2023</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
                     <section class="py-section" style="background: var(--teal-50);">
                         <div class="container">
                             <div class="text-center" style="margin-bottom: 56px;">
